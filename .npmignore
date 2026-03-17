@@ -1,0 +1,13 @@
+src/
+.github/
+tsconfig.json
+*.log
+.env
+.env.*
+node_modules/
+coverage/
+.vscode/
+.idea/
+*.swp
+*.swo
+CONTRIBUTING.md

@@ -1,0 +1,40 @@
+{
+  "name": "envault",
+  "version": "0.1.0",
+  "description": "A secure and simple CLI tool for managing environment variables across multiple projects",
+  "main": "dist/index.js",
+  "bin": {
+    "envault": "./dist/cli.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch",
+    "start": "node dist/cli.js",
+    "prepare": "npm run build"
+  },
+  "keywords": [
+    "env",
+    "environment",
+    "variables",
+    "dotenv",
+    "cli",
+    "config",
+    "secrets"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "commander": "^11.1.0",
+    "dotenv": "^16.3.1",
+    "chalk": "^4.1.2",
+    "inquirer": "^8.2.6"
+  },
+  "devDependencies": {
+    "@types/node": "^20.10.0",
+    "@types/inquirer": "^8.2.10",
+    "typescript": "^5.3.3"
+  },
+  "engines": {
+    "node": ">=16.0.0"
+  }
+}
