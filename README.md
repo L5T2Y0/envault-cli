@@ -10,7 +10,7 @@
 - 🚀 **快速切换**：一条命令即可切换环境
 - 📦 **项目隔离**：每个项目的配置独立管理
 - 🤝 **团队协作**：导出配置模板供团队共享
-- 💻 **跨平台**：支持 Windows、macOS 和 Linux
+- 💻 **跨平台**：支持 Windows / macOS / Linux
 
 ## 安装
 
@@ -82,6 +82,6 @@ Envault 将配置存储在 `~/.envault/` 目录中。每个项目通过其路径
 
 MIT License - 详见 [LICENSE](LICENSE) 文件
 
-## 支持
-
-如果这个工具对你有帮助，请在 GitHub 上给它一个 ⭐️！
+## 支持与反馈
+如 Envault 对你有帮助，欢迎在 GitHub 点亮 Star ⭐️ 支持！
+有问题可提交 Issue，我们会及时回复。
