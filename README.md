@@ -45,17 +45,40 @@ envault export
 ### `envault add <name>`
 添加新的环境配置。系统会提示你输入键值对。
 
+### `envault import <name> [file]`
+从 .env 文件导入环境变量。如果不指定文件路径，默认从当前目录的 .env 文件导入。
+
+```bash
+# 从当前目录的 .env 导入
+envault import production
+
+# 从指定文件导入
+envault import staging .env.staging
+```
+
+### `envault edit <name>`
+交互式编辑环境配置。可以添加、更新、删除变量或查看所有变量。
+
 ### `envault use <name>`
 切换到指定环境。这将在项目中创建或更新 `.env` 文件。
 
 ### `envault list`
 列出当前项目的所有可用环境配置。
 
+### `envault search <keyword>`
+在所有环境中搜索包含关键词的环境变量。
+
 ### `envault remove <name>`
 删除指定的环境配置。
 
 ### `envault export [name]`
 导出环境配置模板（出于安全考虑，值会被隐藏）。
+
+### `envault backup`
+创建当前配置的备份。
+
+### `envault restore`
+从之前的备份恢复配置。
 
 ## 配置说明
 

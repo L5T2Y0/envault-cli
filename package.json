@@ -1,6 +1,6 @@
 {
   "name": "envault",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "A secure and simple CLI tool for managing environment variables across multiple projects",
   "main": "dist/index.js",
   "bin": {
