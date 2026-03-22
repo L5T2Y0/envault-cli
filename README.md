@@ -24,8 +24,11 @@ npm install -g envault
 # 在项目中初始化 envault
 envault init
 
-# 添加新的环境配置
+# 方式1: 手动添加环境配置
 envault add development
+
+# 方式2: 从现有 .env 文件导入
+envault import production .env.prod
 
 # 切换到指定环境
 envault use development
@@ -33,8 +36,14 @@ envault use development
 # 列出所有环境
 envault list
 
-# 导出配置模板（不包含敏感值）
-envault export
+# 搜索环境变量
+envault search API_KEY
+
+# 编辑环境配置
+envault edit development
+
+# 备份配置
+envault backup
 ```
 
 ## 命令说明
