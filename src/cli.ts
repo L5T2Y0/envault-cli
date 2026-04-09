@@ -12,13 +12,16 @@ import { importCommand } from './commands/import';
 import { editCommand } from './commands/edit';
 import { searchCommand } from './commands/search';
 import { backupCommand, restoreCommand } from './commands/backup';
+import { shareExportCommand, shareImportCommand } from './commands/share';
+import { templateCreateCommand, templateApplyCommand } from './commands/template';
+import { validateCommand } from './commands/validate';
 
 const program = new Command();
 
 program
   .name('envault')
   .description('Secure environment variable management for developers')
-  .version('0.2.0');
+  .version('0.3.0');
 
 program
   .command('init')
@@ -76,5 +79,38 @@ program
   .command('restore')
   .description('Restore configuration from a backup')
   .action(restoreCommand);
+
+const shareCmd = program
+  .command('share')
+  .description('Share environment configurations with team');
+
+shareCmd
+  .command('export <name> [output]')
+  .description('Export encrypted environment for sharing')
+  .action(shareExportCommand);
+
+shareCmd
+  .command('import <file> [name]')
+  .description('Import shared environment configuration')
+  .action(shareImportCommand);
+
+const templateCmd = program
+  .command('template')
+  .description('Manage environment templates');
+
+templateCmd
+  .command('create <name>')
+  .description('Create a template from existing environment')
+  .action(templateCreateCommand);
+
+templateCmd
+  .command('apply <name> [file]')
+  .description('Apply template to create new environment')
+  .action(templateApplyCommand);
+
+program
+  .command('validate <name> [template]')
+  .description('Validate environment against template')
+  .action(validateCommand);
 
 program.parse();

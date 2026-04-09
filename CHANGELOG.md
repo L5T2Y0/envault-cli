@@ -10,7 +10,24 @@
 ### 计划中
 - 环境变量继承机制
 - 支持变量引用
-- 全局配置管理
+- Web UI 界面
+
+## [0.3.0] - 2025-03-17
+
+### 新增
+- `envault share export <name>` - 导出加密的环境配置供团队共享
+- `envault share import <file>` - 导入团队共享的环境配置
+- `envault template create <name>` - 从现有环境创建模板
+- `envault template apply <name>` - 使用模板创建新环境
+- `envault validate <name>` - 验证环境配置是否符合模板要求
+- 支持 .envault.template 文件（可安全提交到 git）
+- 必填变量检查
+- 密码保护的配置共享
+
+### 改进
+- 团队协作工作流优化
+- 模板系统支持变量描述和示例
+- 配置验证提供详细的错误和警告信息
 
 ## [0.2.0] - 2025-03-17
 
