@@ -15,13 +15,23 @@ import { backupCommand, restoreCommand } from './commands/backup';
 import { shareExportCommand, shareImportCommand } from './commands/share';
 import { templateCreateCommand, templateApplyCommand } from './commands/template';
 import { validateCommand } from './commands/validate';
+import { wizardCommand } from './commands/wizard';
+import { diffCommand } from './commands/diff';
+import { historyCommand } from './commands/history';
+import { bulkAddCommand } from './commands/bulk';
 
 const program = new Command();
 
 program
   .name('envault')
   .description('Secure environment variable management for developers')
-  .version('0.3.0');
+  .version('0.4.0');
+
+program
+  .command('wizard')
+  .alias('w')
+  .description('Interactive setup wizard')
+  .action(wizardCommand);
 
 program
   .command('init')
@@ -69,6 +79,21 @@ program
   .command('search <keyword>')
   .description('Search for environment variables across all environments')
   .action(searchCommand);
+
+program
+  .command('diff <env1> <env2>')
+  .description('Compare two environment configurations')
+  .action(diffCommand);
+
+program
+  .command('history [name]')
+  .description('Show environment history and timestamps')
+  .action(historyCommand);
+
+program
+  .command('bulk <name>')
+  .description('Bulk add variables to an existing environment')
+  .action(bulkAddCommand);
 
 program
   .command('backup')

@@ -9,6 +9,13 @@ export interface EnvConfig {
     [name: string]: {
       data: string;
       createdAt: string;
+      description?: string;
+      lastModified?: string;
+      history?: Array<{
+        action: string;
+        timestamp: string;
+        details?: string;
+      }>;
     };
   };
   currentEnv: string | null;
