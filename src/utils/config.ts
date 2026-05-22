@@ -11,6 +11,7 @@ export interface EnvConfig {
       createdAt: string;
       description?: string;
       lastModified?: string;
+      inheritFrom?: string;
       history?: Array<{
         action: string;
         timestamp: string;

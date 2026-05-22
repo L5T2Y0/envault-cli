@@ -19,13 +19,16 @@ import { wizardCommand } from './commands/wizard';
 import { diffCommand } from './commands/diff';
 import { historyCommand } from './commands/history';
 import { bulkAddCommand } from './commands/bulk';
+import { inheritCommand } from './commands/inherit';
+import { syncCommand } from './commands/sync';
+import { globalSetCommand, globalGetCommand, globalListCommand, globalRemoveCommand } from './commands/global';
 
 const program = new Command();
 
 program
   .name('envault')
   .description('Secure environment variable management for developers')
-  .version('0.4.0');
+  .version('0.5.0');
 
 program
   .command('wizard')
@@ -42,6 +45,11 @@ program
   .command('add <name>')
   .description('Add a new environment configuration')
   .action(addCommand);
+
+program
+  .command('inherit <name> <base>')
+  .description('Create environment inheriting from another')
+  .action(inheritCommand);
 
 program
   .command('use <name>')
@@ -84,6 +92,11 @@ program
   .command('diff <env1> <env2>')
   .description('Compare two environment configurations')
   .action(diffCommand);
+
+program
+  .command('sync <source> <target>')
+  .description('Sync variables from source to target environment')
+  .action(syncCommand);
 
 program
   .command('history [name]')
@@ -132,6 +145,31 @@ templateCmd
   .command('apply <name> [file]')
   .description('Apply template to create new environment')
   .action(templateApplyCommand);
+
+const globalCmd = program
+  .command('global')
+  .description('Manage global variables (shared across all projects)');
+
+globalCmd
+  .command('set <key> [value]')
+  .description('Set a global variable')
+  .action(globalSetCommand);
+
+globalCmd
+  .command('get <key>')
+  .description('Get a global variable value')
+  .action(globalGetCommand);
+
+globalCmd
+  .command('list')
+  .description('List all global variables')
+  .action(globalListCommand);
+
+globalCmd
+  .command('remove <key>')
+  .alias('rm')
+  .description('Remove a global variable')
+  .action(globalRemoveCommand);
 
 program
   .command('validate <name> [template]')
